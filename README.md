@@ -1,0 +1,2 @@
+# jourgo-betaversion
+Tahap pengembangan
