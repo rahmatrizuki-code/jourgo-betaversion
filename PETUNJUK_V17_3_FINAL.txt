@@ -1,0 +1,74 @@
+JOURGO V17.3 FINAL — WALLET & PREPARATION REFINEMENT
+
+SUMBER VERSI
+Paket ini dibangun langsung dari JOURGO V17.3 WALLET & PREPARATION REFINEMENT yang sudah digunakan sebagai source deployment. Paket ini bukan hasil rebuild dari V17.2.
+
+PERUBAHAN PERSIAPAN
+1. Checklist tetap terpisah per trip; item dan progres Trip A tidak bercampur dengan Trip B.
+2. Saat membuat trip baru, pengguna memilih Mulai Kosong atau Gunakan Template.
+3. Template berdiri sendiri dan dapat dibuat, digunakan berulang, diedit, serta dihapus.
+4. Saat checklist trip sudah berisi item, penggunaan template menyediakan pilihan Ganti Checklist, Gabungkan Checklist, atau Batal.
+5. Gabungkan Checklist menghindari duplikasi berdasarkan teks item (tidak membedakan huruf besar/kecil).
+6. Penggunaan template membuat salinan baru; edit checklist trip tidak mengubah template dan edit template tidak mengubah checklist yang sudah dibuat.
+7. Kategori item template yang sudah ada dipertahankan ketika template diedit, berdasarkan kecocokan teks item.
+8. Checklist dan template tetap terpisah dari siklus Sampah/Pulihkan trip. Checklist trip dihapus saat trip dihapus permanen; template tetap ada.
+
+PERUBAHAN WALLET
+1. Nama fitur menjadi WALLET.
+2. Wallet mengikuti trip aktif. Cash, Saldo Digital, penyesuaian saldo, mata uang, dan riwayat Wallet disimpan per trip.
+3. Cash dan Saldo Digital ditampilkan terpisah untuk setiap mata uang.
+4. Aksi utama: Pengeluaran, Pemasukan, Transfer, dan Atur Saldo. Aksi tambahan: Add Cash dan Add Balance.
+5. Pengeluaran dapat menggunakan Cash atau Saldo Digital. Pengeluaran Cash tidak mengurangi Saldo Digital.
+6. Transfer Cash ↔ Saldo Digital mengubah komposisi saldo, tetapi tidak mengubah total Wallet. Transfer tercatat sebagai satu aktivitas dan tidak dihitung sebagai pemasukan/pengeluaran anggaran.
+7. Atur Saldo menyimpan nilai sebelum dan sesudah untuk Cash atau Saldo Digital; penyesuaian tidak dicatat sebagai pemasukan/pengeluaran.
+8. Mata uang utama mengikuti pilihan mata uang trip. Saat membuat trip baru, aplikasi mencoba mendeteksi mata uang dari destinasi dan pengguna tetap dapat mengubahnya.
+9. Mata uang tambahan dapat ditambahkan dengan kurs manual terhadap mata uang utama. Total Wallet mengonversi saldo mata uang tambahan memakai kurs tersimpan. Mata uang tanpa kurs belum dimasukkan ke total konversi.
+10. Kurs dan waktu pembaruannya disimpan sebagai snapshot pada catatan transaksi/ledger; mengubah kurs berikutnya tidak mengubah nominal historis dalam mata uang asal.
+11. Cash lama per trip dimigrasikan satu kali ke struktur Wallet baru. Riwayat transaksi lama tetap berada di data transaksi.
+12. Penyesuaian saldo lama yang bersifat global tetap dipertahankan, ditampilkan terpisah, dan tidak dialokasikan atau dimasukkan ke total trip tertentu.
+
+KOMPATIBILITAS DATA
+- Database key tetap 'journio-v1'.
+- Struktur data lama tidak dihapus saat upgrade.
+- Backup/Restore mempertahankan data Wallet, checklist per trip, template, dan kurs.
+- Data Wallet tetap mengikuti trip ketika trip masuk Sampah dan kembali ketika dipulihkan.
+- Data Wallet per trip dibersihkan ketika trip dihapus permanen atau masa penyimpanan Sampah berakhir.
+- Auto Backup dan penyimpanan offline tetap menggunakan mekanisme penyimpanan aplikasi yang sudah ada.
+
+PEMASANGAN & DEPLOYMENT
+1. Buat Backup JOURGO dari Pengaturan > Backup & pemulihan data.
+2. Ekstrak ZIP ini.
+3. Deploy dan uji terlebih dahulu pada repository testing, bukan langsung repository utama.
+4. Replace file index.html, journio_v15.html, dan sw.js di root repository. Pertahankan manifest.webmanifest dan folder icons sesuai isi paket.
+5. Tunggu GitHub Pages selesai deploy, lalu buka situs testing dan PWA.
+6. Jangan menghapus data browser, localStorage, IndexedDB, atau uninstall PWA untuk proses pembaruan.
+7. Setelah semua pengujian di perangkat lolos, baru pindahkan paket ke repository utama.
+
+PENGUJIAN DI ANDROID SEBELUM RILIS
+WALLET
+- Buat Trip A dan Trip B; pastikan saldo dan riwayat masing-masing tidak tercampur.
+- Uji Add Cash dan Add Balance.
+- Uji Pemasukan dan Pengeluaran dari Saldo Digital.
+- Uji Pengeluaran dari Cash; pastikan Saldo Digital tidak ikut berkurang.
+- Uji Transfer dua arah; pastikan total Wallet tidak berubah.
+- Uji Atur Saldo Cash dan Saldo Digital; pastikan riwayat menampilkan nilai sebelum dan sesudah.
+- Tambahkan mata uang lain, atur kurs, ubah kurs, dan pastikan nominal historis tetap pada mata uang asal.
+- Hapus trip ke Sampah, pulihkan, lalu pastikan Wallet kembali utuh.
+PERSIAPAN
+- Pastikan checklist Trip A dan Trip B serta progresnya terpisah.
+- Buat trip baru dan uji Mulai Kosong serta Gunakan Template.
+- Uji Ganti Checklist, Gabungkan Checklist, dan Batal.
+- Uji deduplikasi saat menggabungkan template.
+- Edit template dan pastikan kategori tetap terjaga serta checklist yang sudah dibuat tidak berubah.
+- Edit checklist trip dan pastikan template tidak berubah.
+- Uji Sampah/Pulihkan trip dan pastikan checklist kembali utuh.
+DATA & KONEKTIVITAS
+- Uji Backup manual dan Restore.
+- Uji Auto Backup.
+- Uji aplikasi online dan offline.
+- Pastikan trip, itinerary, foto, kalender, Memories, transaksi, dan data lama tetap tersedia.
+
+STATUS PEMERIKSAAN PAKET
+- Pemeriksaan sintaks JavaScript: lulus.
+- Uji logika terisolasi untuk pemisahan Wallet per trip, migrasi Cash lama, perhitungan Cash/Digital, netralitas Transfer, dan merge/replace template: lulus.
+- Pengujian UI langsung di Chrome/PWA Android belum dilakukan dalam proses pembuatan paket ini; wajib dilakukan pada repository testing sebelum rilis ke repository utama.
